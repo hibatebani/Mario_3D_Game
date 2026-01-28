@@ -93,13 +93,22 @@ public class UIStyleManager : MonoBehaviour
             
             // Move it down
             RectTransform btnRT = exitBtn.GetComponent<RectTransform>();
-            btnRT.anchoredPosition = new Vector2(btnRT.anchoredPosition.x, btnRT.anchoredPosition.y - 80);
+            btnRT.anchoredPosition = new Vector2(btnRT.anchoredPosition.x, btnRT.anchoredPosition.y - 120); // More spacing
+
+            // Change Color to RED
+            Image img = exitBtn.GetComponent<Image>();
+            if (img != null) img.color = new Color(0.8f, 0.2f, 0.2f, 1f); // Red
 
             // Change Text
             TextMeshProUGUI txt = exitBtn.GetComponentInChildren<TextMeshProUGUI>();
-            if (txt) txt.text = "EXIT GAME";
+            if (txt)
+            {
+                 txt.text = "LEAVE GAME";
+                 // Force update to ensure it renders
+                 txt.SetAllDirty();
+            }
 
-            // Add Event
+            // Remove old events and Add Quit
             Button b = exitBtn.GetComponent<Button>();
             b.onClick.RemoveAllListeners();
             b.onClick.AddListener(() => FindFirstObjectByType<gameManager>().QuitGame());

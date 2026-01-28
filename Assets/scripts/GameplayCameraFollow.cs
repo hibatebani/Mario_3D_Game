@@ -22,8 +22,9 @@ using UnityEngine;
 public class GameplayCameraFollow : MonoBehaviour
 {
     public Transform player;
-    // Increased offset to better fit Mario model size
-    public Vector3 offset = new Vector3(0, 5, -10);
+    // Updated offset: Higher (6) and further back (-12) for better visibility
+    // If you see the camera 'inside' the player, this number needs to be larger negative Z
+    public Vector3 offset = new Vector3(0, 6, -12);
     public float followSpeed = 10f;
 
     [HideInInspector] public bool followEnabled = false;

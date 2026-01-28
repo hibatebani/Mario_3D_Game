@@ -73,9 +73,32 @@ You mentioned you want the player unable to leave the road (serpent).
     *   **Alternative (Unity Primitives)**:
         *   Create rough Cube primitive shapes along the edges of the road.
 
-## 6. Troubleshooting Imports (Missing Colors & Animations)
 
-If your model is grey or missing animations, follow these specific steps:
+## 7. Mario Animation Setup (Final Step)
+
+To animate Mario (Idle to Run), follow these exact steps:
+
+1.  **Select your Player** object in the Scene.
+2.  **Add Script**: Drag the new `MarioAnimator.cs` script onto the Player.
+3.  **Animator Controller**:
+    *   Find the `Animator` component on your model (it might be on the child "Mario_Model" object).
+    *   Create a new **Animator Controller** (Right-Click Project -> Create -> Animator Controller) naming it `MarioController`.
+    *   Assign this controller to the Animator component.
+    *   **Double-Click** `MarioController` to open the grid.
+4.  **Setup States**:
+    *   **Parameters**: Click the **Parameters** tab (top left of Animator window).
+        *   Click `+` -> Float. Name it `Speed`.
+        *   Click `+` -> Bool. Name it `IsinAir`.
+    *   **Drag Animations**: Drag your `Idle` and `Run` animation clips into the grid.
+    *   **Transitions**:
+        *   Right-Click `Idle` -> Make Transition -> Click `Run`.
+        *   Click the white arrow (transition line). 
+        *   Uncheck `Has Exit Time`.
+        *   Under **Conditions**, add: `Speed` -> `Greater` -> `0.1`.
+        *   Right-Click `Run` -> Make Transition -> Click `Idle`.
+        *   Uncheck `Has Exit Time`.
+        *   Condition: `Speed` -> `Less` -> `0.1`.
+
 
 ### A. Missing Colors (Materials)
 Blender materials (Nodes) are **not compatible** with Unity directly. You must transfer the data manually:
