@@ -1,9 +1,29 @@
 fileFormatVersion: 2
-guid: 22502d60e463dc94e9289071e50a933d
+guid: afc6bf4f7b1e9f44b8f73f887c10ec32
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Grass_baseColor
+    second: {fileID: 2800000, guid: 6ff5d1033dd32a749b0da2001f39bc1d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Groundcover_Wood_Mix_baseColor
+    second: {fileID: 2800000, guid: 1aa3327dd6a5716418aeb3fe1a4cd749, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grass_baseColor
+    second: {fileID: 2800000, guid: 3dfb1e8899b5a7e4c9759d73edeafa4a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: sugar_maple_leaf_baseColor
+    second: {fileID: 2800000, guid: bed55c59985125c41b90b88bc239b13e, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -41,8 +61,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 0
-    importLights: 0
+    importCameras: 1
+    importLights: 1
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
