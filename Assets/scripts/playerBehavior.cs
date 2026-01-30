@@ -44,14 +44,15 @@ public class playerBehavior : MonoBehaviour
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.wKey.isPressed)
-                inputDir += transform.forward;
+           if (Keyboard.current.upArrowKey.isPressed)
+               inputDir += transform.forward;
 
-            if (Keyboard.current.aKey.isPressed)
+        if (Keyboard.current.leftArrowKey.isPressed)
                 inputDir += Vector3.left;
 
-            if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current.rightArrowKey.isPressed)
                 inputDir += Vector3.right;
+ 
         }
 
        
@@ -96,8 +97,7 @@ public class playerBehavior : MonoBehaviour
             }
             else
             {
-                // If walking off-road, stop or slide along edge. 
-                // For safety, we just decelerate so they don't walk into the void.
+               
                  newVelocity = Vector3.MoveTowards(
                     rb.linearVelocity,
                     Vector3.zero, // Stop
@@ -121,6 +121,7 @@ public class playerBehavior : MonoBehaviour
             newVelocity.z
         );
     }
+    
 
     void OnCollisionStay(Collision col)
     {

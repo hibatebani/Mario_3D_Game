@@ -1,22 +1,56 @@
-/*using UnityEngine;
+using UnityEngine;
 
 public class GameplayCameraFollow : MonoBehaviour
 {
     public Transform player;
-    public Vector3 offset = new Vector3(0, 4, -8);
+    public Transform cameraGameplayPoint;
+
     public float followSpeed = 10f;
+
+    private Vector3 dynamicOffset;
+    [HideInInspector] public bool followEnabled = false;
+
+    void Start()
+    {
+        if (player == null || cameraGameplayPoint == null)
+        {
+            Debug.LogError("Player or Camera_Gameplay_Point is missing!");
+            return;
+        }
+
+        
+        dynamicOffset = cameraGameplayPoint.position - player.position;
+
+        
+        transform.position = cameraGameplayPoint.position;
+        transform.rotation = cameraGameplayPoint.rotation;
+
+        followEnabled = true;
+    }
 
     void LateUpdate()
     {
-        Vector3 targetPosition = player.position + offset;
+        if (!followEnabled || player == null) return;
+
+        Vector3 targetPosition = player.position + dynamicOffset;
+
         transform.position = Vector3.Lerp(
             transform.position,
             targetPosition,
             followSpeed * Time.deltaTime
         );
     }
+
+    void OnEnable()
+    {
+        Camera cam = GetComponent<Camera>();
+        if (cam != null)
+            cam.enabled = true;
+    }
 }
-*/
+
+
+/*
 using UnityEngine;
 
 public class GameplayCameraFollow : MonoBehaviour
@@ -48,4 +82,4 @@ public class GameplayCameraFollow : MonoBehaviour
 }
 
 }
-
+*/

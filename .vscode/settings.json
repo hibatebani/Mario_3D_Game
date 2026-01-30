@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "GamePlay.slnx"
+    "dotnet.defaultSolution": "Mario_3D_Game.slnx"
 }
